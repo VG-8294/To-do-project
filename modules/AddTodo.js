@@ -5,20 +5,20 @@ let count = 0;
 export function addTodo(){
   const body = document.querySelector('body');
   const inp = document.querySelector('input');
+  const addTask = document.querySelector('#add-btn')
+  const warning = document.querySelector('.warn');
   if(inp.value.trim() == ""){
-    const warning = document.createElement('div');
-    warning.classList.add("warning");
-    warning.textContent = "Enter your task please!";
-    body.appendChild(warning);
-    setTimeout(() =>{
-      const parent = warning.parentNode;
-      parent.removeChild(warning);
-    }, 4000)
+      warning.style.visibility = "visible";
+      setTimeout(()=>{
+          warning.style.visibility = "hidden";
+      }, 2000)
     return;
   }
   const tick = document.createElement('img');
   tick.src = "./images/check-mark.png";
-  tick.classList.add("tick");
+  // tick.classList.add("tick");
+  const tickDiv = document.createElement('div');
+  tickDiv.setAttribute("class", "tick");
   const todos = document.createElement('div');
   const todoContent = document.createElement('div');
   todoContent.setAttribute("class", "todoContent");
@@ -51,13 +51,14 @@ export function addTodo(){
   })
   todo.innerHTML = `${inp.value}`;
 
+  tickDiv.appendChild(tick);
   todoContent.appendChild(todo);
   todoButtons.appendChild(del);
   todoButtons.appendChild(edit);
   todoButtons.appendChild(taskCompleted);
+  todos.appendChild(tickDiv);
   todos.appendChild(todoContent)
   todos.appendChild(todoButtons)
-  todos.appendChild(tick); 
   const todosSection = document.querySelector('.todosSection');
   todosSection.appendChild(todos);
   body.appendChild(todosSection);

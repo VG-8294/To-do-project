@@ -3,16 +3,20 @@ export function onEdit(id){
   const note = todos.querySelector('h3').textContent;
   const dialog = document.createElement('dialog');
   dialog.setAttribute("class", "myDialog");
+  const heading = document.createElement("h3");
+  heading.textContent = "Edit Task"
   const inp = document.createElement('input');
   inp.classList.add("dialogInp")
   inp.value = note;
   const btn = document.createElement('button');
   btn.innerHTML = "Edit your task";
   btn.setAttribute("class", "btn");
+  btn.setAttribute("id", "editFormBtn");
   const cancelBtn = document.createElement('button');
   cancelBtn.textContent = "Cancel";
   cancelBtn.setAttribute("class", "btn");
   cancelBtn.setAttribute("id", "cancel");
+  dialog.appendChild(heading);
   dialog.appendChild(inp);
   dialog.appendChild(btn);
   dialog.appendChild(cancelBtn);
