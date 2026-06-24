@@ -20,6 +20,10 @@ export function addTodo(){
   tick.src = "./images/check-mark.png";
   tick.classList.add("tick");
   const todos = document.createElement('div');
+  const todoContent = document.createElement('div');
+  todoContent.setAttribute("class", "todoContent");
+  const todoButtons = document.createElement('div');
+  todoButtons.setAttribute("class", "todoBtns");
   const taskCompleted = document.createElement('button');
   taskCompleted.textContent = 'Completed';
   taskCompleted.setAttribute("class", "btn");
@@ -46,11 +50,16 @@ export function addTodo(){
     onComplete(todoId);
   })
   todo.innerHTML = `${inp.value}`;
-  todos.appendChild(todo);
-  todos.appendChild(del);
-  todos.appendChild(edit);
-  todos.appendChild(taskCompleted);
+
+  todoContent.appendChild(todo);
+  todoButtons.appendChild(del);
+  todoButtons.appendChild(edit);
+  todoButtons.appendChild(taskCompleted);
+  todos.appendChild(todoContent)
+  todos.appendChild(todoButtons)
   todos.appendChild(tick); 
-  body.appendChild(todos);
+  const todosSection = document.querySelector('.todosSection');
+  todosSection.appendChild(todos);
+  body.appendChild(todosSection);
   inp.value = '';
 }

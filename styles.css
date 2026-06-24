@@ -13,9 +13,17 @@ body{
   padding: 30px;
 }
 
+.todosSection{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
 .todos {
   display: flex;
-  justify-content: space-evenly;
+  justify-content: space-between;
   padding: 25px;
   margin: 20px;
   border-radius: 8px;
@@ -86,4 +94,63 @@ input:focus{
 
 #cancel{
   margin-left:30px;
+}
+
+.todoButtons{
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.todoContent{
+  flex: 1;
+  text-align: left;
+  margin-right: 20px;
+  word-break: break-word;
+}
+
+.todoBtns{
+  width: 40%;
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+#del-btn{
+  padding: 15px 30px;
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+  background-color: red;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0px 6px 1px #b30000; 
+}
+#done-btn{
+  padding: 15px 30px;
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+  background-color: rgb(1, 206, 1);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0px 6px 1px #377e00; 
+}
+
+#edit-btn{
+  padding: 15px 30px;
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+  background-color: #007bff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0px 6px 0px #0056b3; 
+}
+
+#del-btn:hover{
+  border-color: red;
 }
